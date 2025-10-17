@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Neumorphic Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Neumorphic Light Theme */
+            --bg-color: #e0e5ec;
+            --text-primary: #1a1a2e;
+            --text-secondary: #6c757d;
+            --shadow-light: #ffffff;
+            --shadow-dark: #a3b1c6;
+            --accent-1: #667eea;
+            --accent-2: #764ba2;
+            --accent-3: #f093fb;
+            --accent-4: #4facfe;
+            --card-bg: #e0e5ec;
+        }
+
+        [data-theme="dark"] {
+            /* Neumorphic Dark Theme */
+            --bg-color: #2a2f3e;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --shadow-light: #353b4d;
+            --shadow-dark: #1f232f;
+            --card-bg: #2a2f3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        /* Mesh Gradient Background */
+        .mesh-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            background: 
+                radial-gradient(at 0% 0%, #667eea 0, transparent 50%),
+                radial-gradient(at 50% 0%, #764ba2 0, transparent 50%),
+                radial-gradient(at 100% 0%, #f093fb 0, transparent 50%),
+                radial-gradient(at 0% 100%, #4facfe 0, transparent 50%),
+                radial-gradient(at 100% 100%, #00f2fe 0, transparent 50%);
+            filter: blur(100px);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Neumorphic Header */
+        .header {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            margin-bottom: 2rem;
+            animation: slideDown 0.6s ease;
+        }
+
+        .header-wrapper {
+            background: var(--card-bg);
+            padding: 1.25rem 2rem;
+            border-radius: 30px;
+            box-shadow: 
+                -8px -8px 16px var(--shadow-light),
+                8px 8px 16px var(--shadow-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Neumorphic Button */
+        .neu-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 
+                -5px -5px 10px var(--shadow-light),
+                5px 5px 10px var(--shadow-dark);
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .neu-btn:hover {
+            box-shadow: 
+                -2px -2px 5px var(--shadow-light),
+                2px 2px 5px var(--shadow-dark);
+        }
+
+        .neu-btn:active {
+            box-shadow: 
+                inset -2px -2px 5px var(--shadow-light),
+                inset 2px 2px 5px var(--shadow-dark);
+        }
+
+        .neu-btn-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 
+                -5px -5px 10px var(--shadow-light),
+                5px 5px 10px var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .neu-btn-icon:hover {
+            transform: rotate(15deg);
+        }
+
+        .neu-btn-icon:active {
+            box-shadow: 
+                inset -3px -3px 7px var(--shadow-light),
+                inset 3px 3px 7px var(--shadow-dark);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        /* Neumorphic Card */
+        .neu-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 
+                -12px -12px 24px var(--shadow-light),
+                12px 12px 24px var(--shadow-dark);
+            animation: fadeInUp 0.8s ease both;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .neu-badge {
+            padding: 0.65rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 
+                0 8px 16px rgba(102, 126, 234, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            animation: fadeIn 1s ease;
+        }
+
+        /* Stat Cards Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 
+                inset -5px -5px 10px var(--shadow-light),
+                inset 5px 5px 10px var(--shadow-dark);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.6s ease both;
+            animation-delay: calc(var(--index) * 0.1s);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Authors Section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            box-shadow: 
+                -8px -8px 16px var(--shadow-light),
+                8px 8px 16px var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .authors-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .author-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 
+                -10px -10px 20px var(--shadow-light),
+                10px 10px 20px var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .author-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                -15px -15px 30px var(--shadow-light),
+                15px 15px 30px var(--shadow-dark);
+        }
+
+        .author-avatar-wrapper {
+            position: relative;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 
+                -6px -6px 12px var(--shadow-light),
+                6px 6px 12px var(--shadow-dark);
+        }
+
+        .author-status {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border-radius: 50%;
+            border: 3px solid var(--card-bg);
+        }
+
+        .author-details h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-role {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Info Grid */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 
+                inset -5px -5px 10px var(--shadow-light),
+                inset 5px 5px 10px var(--shadow-dark);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 50%;
+            opacity: 0.1;
+            transition: all 0.5s ease;
+        }
+
+        .info-box:hover::before {
+            transform: scale(3);
+        }
+
+        .info-icon-large {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-content {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Keywords */
+        .keywords-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .keyword-tag {
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border-radius: 25px;
+            box-shadow: 
+                -5px -5px 10px var(--shadow-light),
+                5px 5px 10px var(--shadow-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .keyword-tag::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .keyword-tag:hover::before {
+            opacity: 1;
+        }
+
+        .keyword-tag:hover {
+            color: white;
+            box-shadow: 
+                0 10px 20px rgba(102, 126, 234, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .keyword-tag span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Action Buttons */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .action-button {
+            padding: 1.5rem 2rem;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 25px;
+            box-shadow: 
+                -8px -8px 16px var(--shadow-light),
+                8px 8px 16px var(--shadow-dark);
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-button-primary {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            box-shadow: 
+                0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .action-button-primary:hover {
+            box-shadow: 
+                0 15px 35px rgba(102, 126, 234, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .action-button:not(.action-button-primary):hover::before {
+            opacity: 1;
+        }
+
+        .action-button:not(.action-button-primary):hover {
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .action-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-button:active {
+            box-shadow: 
+                inset -4px -4px 8px var(--shadow-light),
+                inset 4px 4px 8px var(--shadow-dark);
+        }
+
+        /* Abstract */
+        .abstract-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            text-align: justify;
+            margin-top: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* PDF Viewer */
+        .pdf-wrapper {
+            margin-top: 2rem;
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                inset -8px -8px 16px var(--shadow-light),
+                inset 8px 8px 16px var(--shadow-dark);
+        }
+
+        .pdf-toolbar {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+        }
+
+        .pdf-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .pdf-control {
+            width: 45px;
+            height: 45px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 
+                -4px -4px 8px var(--shadow-light),
+                4px 4px 8px var(--shadow-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .pdf-control:hover {
+            transform: scale(1.1);
+        }
+
+        .pdf-control:active {
+            box-shadow: 
+                inset -3px -3px 6px var(--shadow-light),
+                inset 3px 3px 6px var(--shadow-dark);
+        }
+
+        .pdf-display {
+            width: 100%;
+            height: 650px;
+            border: none;
+            background: #f5f5f5;
+        }
+
+        /* Related Articles */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .related-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 
+                -8px -8px 16px var(--shadow-light),
+                8px 8px 16px var(--shadow-dark);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .related-item::after {
+            content: '→';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-1);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .related-item:hover::after {
+            opacity: 1;
+            right: 1.5rem;
+        }
+
+        .related-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                -15px -15px 30px var(--shadow-light),
+                15px 15px 30px var(--shadow-dark);
+        }
+
+        .related-item h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            padding-right: 2rem;
+        }
+
+        .related-meta {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Floating Actions */
+        .floating-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 99;
+        }
+
+        .fab-btn {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.75rem;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 30px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 
+                0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .fab-btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            box-shadow: 
+                -6px -6px 12px var(--shadow-light),
+                6px 6px 12px var(--shadow-dark);
+        }
+
+        .fab-btn-secondary:hover {
+            transform: scale(1.15);
+        }
+
+        /* Scroll Progress */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            z-index: 999;
+            border-radius: 0 5px 5px 0;
+            transition: width 0.1s ease;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .neu-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .article-title {
+                font-size: 2rem;
+            }
+
+            .header-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stats-grid,
+            .authors-container,
+            .info-section,
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-actions {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .fab-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+
+            .pdf-display {
+                height: 500px;
+            }
+        }
+
+        /* Tooltip */
+        [data-tip] {
+            position: relative;
+        }
+
+        [data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1rem;
+            background: var(--text-primary);
+            color: var(--bg-color);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-tip]:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Mesh Background -->
+    <div class="mesh-background"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo">ResearchPro</div>
+                <div class="header-controls">
+                    <a href="#" class="neu-btn">
+                        ← Back
+                    </a>
+                    <button class="neu-btn-icon" id="themeBtn" data-tip="Toggle Theme">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="neu-card">
+                <div class="hero-badges">
+                    <span class="neu-badge">
+                        🔬 Research Article
+                    </span>
+                    <span class="neu-badge">
+                        ⭐ Peer Reviewed
+                    </span>
+                </div>
+                <h1 class="article-title">
+                    Advanced Machine Learning Techniques for Predictive Analytics in Healthcare Systems
+                </h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card" style="--index: 0">
+                        <span class="stat-icon">👁️</span>
+                        <span class="stat-value" data-count="2847">0</span>
+                        <span class="stat-label">Total Views</span>
+                    </div>
+                    <div class="stat-card" style="--index: 1">
+                        <span class="stat-icon">📥</span>
+                        <span class="stat-value" data-count="1456">0</span>
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                    <div class="stat-card" style="--index: 2">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-value" data-count="234">0</span>
+                        <span class="stat-label">Citations</span>
+                    </div>
+                    <div class="stat-card" style="--index: 3">
+                        <span class="stat-icon">⚡</span>
+                        <span class="stat-value">4.8</span>
+                        <span class="stat-label">Impact Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authors -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">👥</div>
+                    <h2 class="section-title">Authors</h2>
+                </div>
+                <div class="authors-container">
+                    <div class="author-box">
+                        <div class="author-avatar-wrapper">
+                            <img src="https://i.pravatar.cc/150?img=25" alt="Author" class="author-avatar">
+                            <span class="author-status"></span>
+                        </div>
+                        <div class="author-details">
+                            <h3>Dr. Sarah Johnson</h3>
+                            <p class="author-role">Lead Researcher</p>
+                        </div>
+                    </div>
+                    <div class="author-box">
+                        <div class="author-avatar-wrapper">
+                            <img src="https://i.pravatar.cc/150?img=26" alt="Author" class="author-avatar">
+                            <span class="author-status"></span>
+                        </div>
+                        <div class="author-details">
+                            <h3>Prof. Michael Chen</h3>
+                            <p class="author-role">Principal Investigator</p>
+                        </div>
+                    </div>
+                    <div class="author-box">
+                        <div class="author-avatar-wrapper">
+                            <img src="https://i.pravatar.cc/150?img=47" alt="Author" class="author-avatar">
+                            <span class="author-status"></span>
+                        </div>
+                        <div class="author-details">
+                            <h3>Dr. Emily Rodriguez</h3>
+                            <p class="author-role">Co-Author</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Information -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2 class="section-title">Article Information</h2>
+                </div>
+                <div class="info-section">
+                    <div class="info-box">
+                        <span class="info-icon-large">📑</span>
+                        <div class="info-label">Article Type</div>
+                        <div class="info-content">Research Article</div>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-icon-large">📚</span>
+                        <div class="info-label">Journal</div>
+                        <div class="info-content">Int. Journal of Medical Research</div>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-icon-large">📖</span>
+                        <div class="info-label">Issue Details</div>
+                        <div class="info-content">Vol. 1 | Issue 1 | pg. 20-23</div>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-icon-large">📅</span>
+                        <div class="info-label">Published On</div>
+                        <div class="info-content">October 15, 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keywords -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">🏷️</div>
+                    <h2 class="section-title">Keywords</h2>
+                </div>
+                <div class="keywords-container">
+                    <div class="keyword-tag"><span>Machine Learning</span></div>
+                    <div class="keyword-tag"><span>Healthcare Analytics</span></div>
+                    <div class="keyword-tag"><span>Predictive Models</span></div>
+                    <div class="keyword-tag"><span>Deep Learning</span></div>
+                    <div class="keyword-tag"><span>Medical AI</span></div>
+                    <div class="keyword-tag"><span>Data Science</span></div>
+                    <div class="keyword-tag"><span>Clinical Research</span></div>
+                </div>
+            </div>
+
+            <!-- Download Options -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">💾</div>
+                    <h2 class="section-title">Downloads</h2>
+                </div>
+                <div class="actions-grid">
+                    <button class="action-button action-button-primary" data-tip="Download Full PDF">
+                        <span>📄 Full PDF</span>
+                    </button>
+                    <button class="action-button" data-tip="Get Citation">
+                        <span>📋 Citation</span>
+                    </button>
+                    <button class="action-button" id="copyBtn" data-tip="Copy Link">
+                        <span>🔗 Copy Link</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abstract -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">Abstract</h2>
+                </div>
+                <p class="abstract-text">
+                    This research paper explores the implementation of advanced machine learning techniques in healthcare 
+                    systems for predictive analytics. We investigate various algorithms including deep neural networks, 
+                    random forests, and support vector machines to predict patient outcomes and optimize treatment plans. 
+                    Our study demonstrates that ensemble methods achieve superior performance with an accuracy of 94.7% 
+                    in predicting patient readmission rates. The findings suggest that integrating these predictive models 
+                    into clinical workflows can significantly improve patient care quality while reducing healthcare costs. 
+                    We conducted a comprehensive analysis across multiple healthcare facilities involving over 50,000 patient 
+                    records. The results highlight the transformative potential of AI-driven healthcare solutions in modern 
+                    medical practice.
+                </p>
+            </div>
+
+            <!-- PDF Preview -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2 class="section-title">Document Preview</h2>
+                </div>
+                <div class="pdf-wrapper">
+                    <div class="pdf-toolbar">
+                        <div class="pdf-controls">
+                            <button class="pdf-control" data-tip="Zoom Out">−</button>
+                            <button class="pdf-control" data-tip="Zoom In">+</button>
+                            <button class="pdf-control" data-tip="Fullscreen">⛶</button>
+                        </div>
+                        <div style="color: var(--text-secondary); font-weight: 700;">
+                            Page 1 of 4
+                        </div>
+                    </div>
+                    <iframe class="pdf-display" src="about:blank"></iframe>
+                    <div style="padding: 3rem; text-align: center; color: var(--text-secondary);">
+                        <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">📄 PDF Preview Area</p>
+                        <p style="font-size: 0.95rem;">Replace iframe src with your PDF URL</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Articles -->
+            <div class="neu-card">
+                <div class="section-header">
+                    <div class="section-icon">🔗</div>
+                    <h2 class="section-title">Related Articles</h2>
+                </div>
+                <div class="related-grid">
+                    <div class="related-item">
+                        <h3>Deep Learning Applications in Medical Imaging Analysis</h3>
+                        <p class="related-meta">📖 Vol. 2, Issue 3 • 2024</p>
+                    </div>
+                    <div class="related-item">
+                        <h3>Predictive Models for Patient Risk Assessment</h3>
+                        <p class="related-meta">📖 Vol. 1, Issue 2 • 2024</p>
+                    </div>
+                    <div class="related-item">
+                        <h3>AI-Driven Healthcare: Challenges and Opportunities</h3>
+                        <p class="related-meta">📖 Vol. 3, Issue 1 • 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <button class="fab-btn" id="shareBtn" data-tip="Share Article">
+            ⤴
+        </button>
+        <button class="fab-btn fab-btn-secondary" id="scrollTop" data-tip="Scroll to Top">
+            ↑
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Scroll Progress
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollIndicator.style.width = scrolled + '%';
+        });
+
+        // Animate Stats
+        const animateCounter = (element, target, duration) => {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    if (target) {
+                        animateCounter(entry.target, target, 2000);
+                    }
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-value[data-count]').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        // Copy Link
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                const span = copyBtn.querySelector('span');
+                const originalText = span.textContent;
+                span.textContent = '✓ Copied!';
+                copyBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                copyBtn.style.color = 'white';
+                
+                setTimeout(() => {
+                    span.textContent = originalText;
+                    copyBtn.style.background = '';
+                    copyBtn.style.color = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        });
+
+        // Share Button
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.article-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        });
+
+        // Scroll to Top
+        const scrollTop = document.getElementById('scrollTop');
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Keyword Tags
+        document.querySelectorAll('.keyword-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                console.log('Keyword:', tag.textContent);
+            });
+        });
+
+        // Author Boxes
+        document.querySelectorAll('.author-box').forEach(box => {
+            box.addEventListener('click', () => {
+                console.log('Author clicked');
+            });
+        });
+
+        // Related Articles
+        document.querySelectorAll('.related-item').forEach(item => {
+            item.addEventListener('click', () => {
+                console.log('Related article clicked');
+            });
+        });
+
+        // PDF Controls
+        document.querySelectorAll('.pdf-control').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('PDF control:', btn.textContent);
+            });
+        });
+    </script>
+</body>
+</html>

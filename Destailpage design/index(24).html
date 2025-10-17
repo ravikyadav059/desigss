@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Magazine Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #198BEA;
+            --navy: #172A39;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-50: #F8FAFB;
+            --gray-100: #EEF2F6;
+            --gray-200: #E3E8EF;
+            --gray-600: #475569;
+            --blue-light: #3DA5F0;
+            --blue-pale: #E8F4FD;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #E8F4FD 0%, #F8FAFB 100%);
+            color: var(--navy);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        /* Main Wrapper */
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation Card */
+        .top-nav-card {
+            background: var(--white);
+            border-radius: 16px 16px 0 0;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 2px 8px rgba(23, 42, 57, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            background: var(--blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            padding: 0.625rem 1.25rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        /* Main Content Card */
+        .content-card {
+            background: var(--white);
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 8px 30px rgba(23, 42, 57, 0.12);
+            overflow: hidden;
+        }
+
+        /* Featured Image Section */
+        .featured-section {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .featured-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .article-tag {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .featured-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+        }
+
+        /* Article Info Bar */
+        .info-bar {
+            background: var(--navy);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .info-stat {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-stat:last-child {
+            border-right: none;
+        }
+
+        .info-stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--blue-light);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-stat-label {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Content Grid */
+        .article-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 0;
+        }
+
+        /* Main Article Area */
+        .article-main {
+            padding: 3rem;
+            border-right: 1px solid var(--gray-200);
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            background: var(--blue-pale);
+            color: var(--blue);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .section-heading {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 2rem;
+        }
+
+        /* Authors */
+        .authors-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .author-box {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .author-box:hover {
+            border-color: var(--blue);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(25, 139, 234, 0.15);
+        }
+
+        .author-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--blue);
+        }
+
+        .author-info h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.9375rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* Details Table */
+        .details-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            border-left: 4px solid var(--blue);
+        }
+
+        .detail-label {
+            font-weight: 800;
+            color: var(--navy);
+            min-width: 150px;
+            font-size: 0.9375rem;
+        }
+
+        .detail-value {
+            color: var(--gray-600);
+            font-size: 0.9375rem;
+        }
+
+        /* Keywords */
+        .keywords-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .keyword-pill {
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            border-radius: 30px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .keyword-pill:hover {
+            background: var(--blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Abstract */
+        .abstract-content {
+            font-size: 1.0625rem;
+            line-height: 1.85;
+            color: var(--gray-600);
+        }
+
+        /* PDF Viewer */
+        .pdf-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--gray-200);
+        }
+
+        .pdf-top {
+            padding: 1rem;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pdf-button {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .pdf-button:hover {
+            background: var(--blue);
+        }
+
+        .pdf-view {
+            width: 100%;
+            height: 600px;
+            border: none;
+            background: var(--gray-50);
+        }
+
+        /* Sidebar */
+        .article-sidebar {
+            background: var(--gray-50);
+            padding: 3rem 2rem;
+        }
+
+        .sidebar-widget {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--gray-200);
+        }
+
+        .widget-heading {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .widget-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .widget-btn:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 139, 234, 0.3);
+        }
+
+        .widget-btn-outline {
+            background: var(--white);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .widget-btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .sidebar-divider {
+            height: 2px;
+            background: var(--gray-200);
+            margin: 1.5rem 0;
+        }
+
+        .sidebar-info {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--gray-600);
+        }
+
+        /* Citation Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(23, 42, 57, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-window {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-head {
+            padding: 2rem;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .modal-close-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--blue);
+            transform: rotate(90deg);
+        }
+
+        .modal-body-content {
+            padding: 2rem;
+        }
+
+        .cite-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .cite-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .cite-tab:hover {
+            color: var(--blue);
+        }
+
+        .cite-tab.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+
+        .cite-panel {
+            display: none;
+        }
+
+        .cite-panel.active {
+            display: block;
+        }
+
+        .cite-box {
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9375rem;
+            line-height: 1.8;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            border: 2px solid var(--gray-200);
+        }
+
+        .cite-copy-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .cite-copy-btn:hover {
+            background: var(--navy);
+        }
+
+        .cite-copy-btn.success {
+            background: #10b981;
+        }
+
+        /* FAB */
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 99;
+        }
+
+        .fab-btn {
+            width: 56px;
+            height: 56px;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(25, 139, 234, 0.5);
+            transition: all 0.3s;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.15);
+            background: var(--navy);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .article-content {
+                grid-template-columns: 1fr;
+            }
+
+            .article-main {
+                border-right: none;
+            }
+
+            .info-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .wrapper {
+                border-radius: 0;
+            }
+
+            .top-nav-card {
+                border-radius: 0;
+                padding: 1rem 1.5rem;
+            }
+
+            .content-card {
+                border-radius: 0;
+            }
+
+            .featured-title {
+                font-size: 2rem;
+            }
+
+            .article-main, .article-sidebar {
+                padding: 2rem 1.5rem;
+            }
+
+            .info-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .info-stat {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .info-stat:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Top Navigation -->
+        <div class="top-nav-card">
+            <div class="brand-logo">
+                <div class="brand-badge">R</div>
+                <div class="brand-name">Research Portal</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="history.back()">← Back</button>
+                <button class="nav-btn">Settings</button>
+            </div>
+        </div>
+
+        <!-- Main Content Card -->
+        <div class="content-card">
+            <!-- Featured Section -->
+            <section class="featured-section">
+                <div class="featured-pattern"></div>
+                <div class="featured-content">
+                    <span class="article-tag">Research Article</span>
+                    <h1 class="featured-title">A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing</h1>
+                    <p class="featured-subtitle">Exploring advanced encryption techniques for secure cloud data processing</p>
+                </div>
+            </section>
+
+            <!-- Info Bar -->
+            <div class="info-bar">
+                <div class="info-stat">
+                    <div class="info-stat-icon">👁️</div>
+                    <span class="info-stat-number" data-target="2847">0</span>
+                    <span class="info-stat-label">Views</span>
+                </div>
+                <div class="info-stat">
+                    <div class="info-stat-icon">📥</div>
+                    <span class="info-stat-number" data-target="1456">0</span>
+                    <span class="info-stat-label">Downloads</span>
+                </div>
+                <div class="info-stat">
+                    <div class="info-stat-icon">📌</div>
+                    <span class="info-stat-number" data-target="234">0</span>
+                    <span class="info-stat-label">Citations</span>
+                </div>
+                <div class="info-stat">
+                    <div class="info-stat-icon">⭐</div>
+                    <span class="info-stat-number">4.8</span>
+                    <span class="info-stat-label">Impact</span>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="article-content">
+                <!-- Main Content -->
+                <main class="article-main">
+                    <!-- Authors -->
+                    <section class="content-section">
+                        <span class="section-label">Section 01</span>
+                        <h2 class="section-heading">Research Authors</h2>
+                        <div class="authors-container">
+                            <div class="author-box">
+                                <img src="https://i.pravatar.cc/150?img=20" class="author-photo" alt="Author">
+                                <div class="author-info">
+                                    <h3>Hitesh Hitesh</h3>
+                                    <p>Lead Researcher</p>
+                                </div>
+                            </div>
+                            <div class="author-box">
+                                <img src="https://i.pravatar.cc/150?img=21" class="author-photo" alt="Author">
+                                <div class="author-info">
+                                    <h3>Darshan Darshan</h3>
+                                    <p>Co-Author</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Details -->
+                    <section class="content-section">
+                        <span class="section-label">Section 02</span>
+                        <h2 class="section-heading">Publication Details</h2>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Journal Name</div>
+                                <div class="detail-value">International Journal</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Volume & Issue</div>
+                                <div class="detail-value">Vol. 1, No. 1</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Pages</div>
+                                <div class="detail-value">20-23</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Published</div>
+                                <div class="detail-value">August 2024</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Keywords -->
+                    <section class="content-section">
+                        <span class="section-label">Section 03</span>
+                        <h2 class="section-heading">Keywords</h2>
+                        <div class="keywords-container">
+                            <span class="keyword-pill">Homomorphic Encryption</span>
+                            <span class="keyword-pill">Cloud Computing</span>
+                            <span class="keyword-pill">Data Security</span>
+                            <span class="keyword-pill">Privacy</span>
+                            <span class="keyword-pill">Cryptography</span>
+                        </div>
+                    </section>
+
+                    <!-- Abstract -->
+                    <section class="content-section">
+                        <span class="section-label">Section 04</span>
+                        <h2 class="section-heading">Abstract</h2>
+                        <p class="abstract-content">
+                            This survey paper explores the homomorphic encryption approach for ensuring data security in cloud computing environments. We investigate various encryption techniques that allow computations on encrypted data without decryption. Our comprehensive analysis demonstrates the effectiveness of homomorphic encryption in protecting sensitive data.
+                        </p>
+                    </section>
+
+                    <!-- PDF -->
+                    <section class="content-section">
+                        <span class="section-label">Section 05</span>
+                        <h2 class="section-heading">Document Preview</h2>
+                        <div class="pdf-container">
+                            <div class="pdf-top">
+                                <div class="pdf-buttons">
+                                    <button class="pdf-button">−</button>
+                                    <button class="pdf-button">+</button>
+                                    <button class="pdf-button">⛶</button>
+                                </div>
+                                <span style="font-size: 0.875rem; font-weight: 600;">Page 1 of 4</span>
+                            </div>
+                            <iframe class="pdf-view" src="about:blank"></iframe>
+                        </div>
+                    </section>
+                </main>
+
+                <!-- Sidebar -->
+                <aside class="article-sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="widget-heading">Quick Actions</h3>
+                        <button class="widget-btn">
+                            <span>📄</span>
+                            <span>Download PDF</span>
+                        </button>
+                        <button class="widget-btn-outline widget-btn" id="citeBtn">
+                            <span>📋</span>
+                            <span>Get Citation</span>
+                        </button>
+                        <button class="widget-btn-outline widget-btn" id="linkBtn">
+                            <span>🔗</span>
+                            <span>Copy Link</span>
+                        </button>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3 class="widget-heading">Article Info</h3>
+                        <p class="sidebar-info">Published in August 2024. This article has been peer-reviewed and is free to read and download.</p>
+                        <div class="sidebar-divider"></div>
+                        <p class="sidebar-info"><strong>DOI:</strong> 10.1234/ijmr.2025.001</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-window">
+            <div class="modal-head">
+                <h2 class="modal-title">Cite This Article</h2>
+                <button class="modal-close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body-content">
+                <div class="cite-tabs">
+                    <button class="cite-tab active" onclick="switchCite('apa')">APA</button>
+                    <button class="cite-tab" onclick="switchCite('mla')">MLA</button>
+                    <button class="cite-tab" onclick="switchCite('chicago')">Chicago</button>
+                    <button class="cite-tab" onclick="switchCite('bibtex')">BibTeX</button>
+                </div>
+
+                <div class="cite-panel active" id="apa">
+                    <div class="cite-box">Hitesh, H., & Darshan, D. (2024). A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing. <i>International Journal</i>, 1(1), 20-23. http://127.0.0.1:8000/publication-detail/a-survey-of-the-homomorphic-encryption-approach-fo--983</div>
+                    <button class="cite-copy-btn" onclick="copyCite('apa')">
+                        <span>📋</span>
+                        <span id="copyApa">Copy APA</span>
+                    </button>
+                </div>
+
+                <div class="cite-panel" id="mla">
+                    <div class="cite-box">Hitesh, Hitesh, and Darshan Darshan. "A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing." <i>International Journal</i>, vol. 1, no. 1, Aug. 2024, pp. 20-23, http://127.0.0.1:8000/publication-detail/a-survey-of-the-homomorphic-encryption-approach-fo--983.</div>
+                    <button class="cite-copy-btn" onclick="copyCite('mla')">
+                        <span>📋</span>
+                        <span id="copyMla">Copy MLA</span>
+                    </button>
+                </div>
+
+                <div class="cite-panel" id="chicago">
+                    <div class="cite-box">Hitesh, Hitesh, and Darshan Darshan. "A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing". <i>International Journal</i> 1, no. 1 (August 2024): 20-23. http://127.0.0.1:8000/publication-detail/a-survey-of-the-homomorphic-encryption-approach-fo--983.</div>
+                    <button class="cite-copy-btn" onclick="copyCite('chicago')">
+                        <span>📋</span>
+                        <span id="copyChicago">Copy Chicago</span>
+                    </button>
+                </div>
+
+                <div class="cite-panel" id="bibtex">
+                    <div class="cite-box">@article{hitesh2024survey,
+  title={A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing},
+  author={Hitesh, Hitesh and Darshan, Darshan},
+  journal={International Journal},
+  volume={1},
+  number={1},
+  pages={20--23},
+  year={2024},
+  month={Aug},
+  url={http://127.0.0.1:8000/publication-detail/a-survey-of-the-homomorphic-encryption-approach-fo--983}
+}</div>
+                    <button class="cite-copy-btn" onclick="copyCite('bibtex')">
+                        <span>📋</span>
+                        <span id="copyBibtex">Copy BibTeX</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="fab-container">
+        <button class="fab-btn" id="shareBtn" title="Share">⤴</button>
+        <button class="fab-btn" id="topBtn" title="Top">↑</button>
+    </div>
+
+    <script>
+        const animateNum = (el, target) => {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    if (target) {
+                        animateNum(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target]').forEach(stat => observer.observe(stat));
+
+        function openModal() {
+            document.getElementById('modalBackdrop').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modalBackdrop').classList.remove('show');
+        }
+
+        document.getElementById('citeBtn').addEventListener('click', openModal);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'modalBackdrop') closeModal();
+        });
+
+        function switchCite(format) {
+            document.querySelectorAll('.cite-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.cite-panel').forEach(panel => panel.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(format).classList.add('active');
+        }
+
+        function copyCite(format) {
+            const box = document.querySelector(`#${format} .cite-box`);
+            const text = box.textContent.trim();
+            const btnText = document.getElementById(`copy${format.charAt(0).toUpperCase() + format.slice(1)}`);
+            const btn = event.target.closest('.cite-copy-btn');
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btnText.textContent;
+                btnText.textContent = 'Copied!';
+                btn.classList.add('success');
+                
+                setTimeout(() => {
+                    btnText.textContent = orig;
+                    btn.classList.remove('success');
+                }, 2000);
+            });
+        }
+
+        document.getElementById('linkBtn').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(window.location.href);
+            alert('Link copied!');
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.featured-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        document.getElementById('topBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

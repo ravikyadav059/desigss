@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Professional Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Academic Colors */
+            --primary-navy: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-teal: #0891b2;
+            --success-green: #059669;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --border-light: #e2e8f0;
+            --shadow: rgba(15, 23, 42, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --primary-navy: #60a5fa;
+            --secondary-blue: #3b82f6;
+            --accent-teal: #06b6d4;
+            --text-dark: #f1f5f9;
+            --text-medium: #cbd5e1;
+            --text-light: #94a3b8;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --border-light: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px var(--shadow);
+            animation: slideDown 0.5s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-navy);
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-navy);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 1px 3px var(--shadow);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        /* Article Header */
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            padding: 0.375rem 0.75rem;
+            background: var(--bg-tertiary);
+            color: var(--primary-navy);
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .badge-primary {
+            background: var(--primary-navy);
+            color: white;
+        }
+
+        .article-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-blue));
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            opacity: 0.9;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Authors Grid */
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .author-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .author-card:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-light);
+        }
+
+        .author-info h3 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.125rem;
+        }
+
+        .author-role {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-card {
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary-navy);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Keywords */
+        .keywords-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+        }
+
+        .keyword {
+            padding: 0.5rem 0.875rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .keyword:hover {
+            background: var(--primary-navy);
+            color: white;
+            border-color: var(--primary-navy);
+        }
+
+        /* Action Buttons */
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn-primary {
+            background: var(--primary-navy);
+            color: white;
+        }
+
+        .action-btn-primary:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .action-btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        .action-btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-navy);
+        }
+
+        /* Abstract */
+        .abstract-text {
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            color: var(--text-medium);
+            text-align: justify;
+            margin-top: 1rem;
+        }
+
+        /* PDF Viewer */
+        .pdf-container {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .pdf-header {
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pdf-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .pdf-btn:hover {
+            background: var(--primary-navy);
+            color: white;
+            border-color: var(--primary-navy);
+        }
+
+        .pdf-page-info {
+            font-size: 0.8125rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        .pdf-placeholder {
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .pdf-placeholder p {
+            font-size: 0.9375rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Related Articles */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .related-card {
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .related-card:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .related-card h3 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .related-meta {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+        }
+
+        /* Floating Actions */
+        .fab-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 99;
+        }
+
+        .fab {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
+        }
+
+        .fab-secondary {
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--primary-navy);
+            z-index: 999;
+            transition: width 0.1s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .article-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.125rem;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .authors-grid,
+            .info-grid,
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .fab-container {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .fab {
+                width: 46px;
+                height: 46px;
+            }
+        }
+
+        /* Tooltip */
+        [data-tip] {
+            position: relative;
+        }
+
+        [data-tip]::before {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.375rem 0.75rem;
+            background: var(--text-dark);
+            color: var(--bg-primary);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        [data-tip]:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Research Journal</div>
+                <div class="header-actions">
+                    <a href="#" class="btn">← Back</a>
+                    <button class="btn-icon" id="themeToggle" data-tip="Toggle Theme">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Article Header -->
+            <div class="card">
+                <div class="article-meta">
+                    <span class="badge badge-primary">🔬 Research Article</span>
+                    <span class="badge">⭐ Peer Reviewed</span>
+                    <span class="badge">📖 Open Access</span>
+                </div>
+                <h1 class="article-title">
+                    Advanced Machine Learning Techniques for Predictive Analytics in Healthcare Systems
+                </h1>
+                
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-value" data-count="2847">0</span>
+                        <span class="stat-label">Views</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" data-count="1456">0</span>
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" data-count="234">0</span>
+                        <span class="stat-label">Citations</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">4.8</span>
+                        <span class="stat-label">Impact Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authors -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">👥</div>
+                    <h2 class="section-title">Authors</h2>
+                </div>
+                <div class="authors-grid">
+                    <div class="author-card">
+                        <img src="https://i.pravatar.cc/150?img=28" alt="Dr. Sarah Johnson" class="author-avatar">
+                        <div class="author-info">
+                            <h3>Dr. Sarah Johnson</h3>
+                            <p class="author-role">Lead Researcher</p>
+                        </div>
+                    </div>
+                    <div class="author-card">
+                        <img src="https://i.pravatar.cc/150?img=29" alt="Prof. Michael Chen" class="author-avatar">
+                        <div class="author-info">
+                            <h3>Prof. Michael Chen</h3>
+                            <p class="author-role">Principal Investigator</p>
+                        </div>
+                    </div>
+                    <div class="author-card">
+                        <img src="https://i.pravatar.cc/150?img=48" alt="Dr. Emily Rodriguez" class="author-avatar">
+                        <div class="author-info">
+                            <h3>Dr. Emily Rodriguez</h3>
+                            <p class="author-role">Co-Author</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Information -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2 class="section-title">Article Information</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-icon">📑</span>
+                        <div class="info-label">Article Type</div>
+                        <div class="info-value">Research Article</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">📚</span>
+                        <div class="info-label">Journal</div>
+                        <div class="info-value">International Journal of Medical Research</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">📖</span>
+                        <div class="info-label">Issue Details</div>
+                        <div class="info-value">Volume 1 | Issue 1 | Pages 20-23</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">📅</span>
+                        <div class="info-label">Published Date</div>
+                        <div class="info-value">October 15, 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keywords -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">🏷️</div>
+                    <h2 class="section-title">Keywords</h2>
+                </div>
+                <div class="keywords-wrap">
+                    <span class="keyword">Machine Learning</span>
+                    <span class="keyword">Healthcare Analytics</span>
+                    <span class="keyword">Predictive Models</span>
+                    <span class="keyword">Deep Learning</span>
+                    <span class="keyword">Medical AI</span>
+                    <span class="keyword">Data Science</span>
+                    <span class="keyword">Clinical Research</span>
+                    <span class="keyword">Patient Care</span>
+                </div>
+            </div>
+
+            <!-- Downloads -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">💾</div>
+                    <h2 class="section-title">Downloads</h2>
+                </div>
+                <div class="actions">
+                    <button class="action-btn action-btn-primary" data-tip="Download PDF">
+                        📄 Full PDF
+                    </button>
+                    <button class="action-btn action-btn-secondary" data-tip="Get Citation">
+                        📋 Citation
+                    </button>
+                    <button class="action-btn action-btn-secondary" id="copyLink" data-tip="Copy Link">
+                        🔗 Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abstract -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">Abstract</h2>
+                </div>
+                <p class="abstract-text">
+                    This research paper explores the implementation of advanced machine learning techniques in healthcare 
+                    systems for predictive analytics. We investigate various algorithms including deep neural networks, 
+                    random forests, and support vector machines to predict patient outcomes and optimize treatment plans. 
+                    Our study demonstrates that ensemble methods achieve superior performance with an accuracy of 94.7% 
+                    in predicting patient readmission rates. The findings suggest that integrating these predictive models 
+                    into clinical workflows can significantly improve patient care quality while reducing healthcare costs. 
+                    We conducted a comprehensive analysis across multiple healthcare facilities involving over 50,000 patient 
+                    records. The results highlight the transformative potential of AI-driven healthcare solutions in modern 
+                    medical practice.
+                </p>
+            </div>
+
+            <!-- PDF Preview -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2 class="section-title">Document Preview</h2>
+                </div>
+                <div class="pdf-container">
+                    <div class="pdf-header">
+                        <div class="pdf-controls">
+                            <button class="pdf-btn" data-tip="Zoom Out">−</button>
+                            <button class="pdf-btn" data-tip="Zoom In">+</button>
+                            <button class="pdf-btn" data-tip="Fullscreen">⛶</button>
+                        </div>
+                        <div class="pdf-page-info">Page 1 of 4</div>
+                    </div>
+                    <iframe class="pdf-frame" src="about:blank"></iframe>
+                    <div class="pdf-placeholder">
+                        <p><strong>📄 PDF Document Preview</strong></p>
+                        <p>Replace the iframe src with your PDF URL to display the document</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Articles -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon">🔗</div>
+                    <h2 class="section-title">Related Articles</h2>
+                </div>
+                <div class="related-grid">
+                    <div class="related-card">
+                        <h3>Deep Learning Applications in Medical Imaging Analysis</h3>
+                        <p class="related-meta">Volume 2, Issue 3 • 2024</p>
+                    </div>
+                    <div class="related-card">
+                        <h3>Predictive Models for Patient Risk Assessment</h3>
+                        <p class="related-meta">Volume 1, Issue 2 • 2024</p>
+                    </div>
+                    <div class="related-card">
+                        <h3>AI-Driven Healthcare: Challenges and Opportunities</h3>
+                        <p class="related-meta">Volume 3, Issue 1 • 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Actions -->
+    <div class="fab-container">
+        <button class="fab" id="shareBtn" data-tip="Share Article">⤴</button>
+        <button class="fab fab-secondary" id="scrollTop" data-tip="Scroll Top">↑</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Progress Bar
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / scrollHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Animate Stats
+        const animateValue = (element, target, duration) => {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    if (target) {
+                        animateValue(entry.target, target, 2000);
+                        statsObserver.unobserve(entry.target);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        // Copy Link
+        const copyLink = document.getElementById('copyLink');
+        copyLink.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                const originalText = copyLink.textContent;
+                copyLink.textContent = '✓ Copied!';
+                copyLink.style.background = '#059669';
+                copyLink.style.color = 'white';
+                
+                setTimeout(() => {
+                    copyLink.textContent = originalText;
+                    copyLink.style.background = '';
+                    copyLink.style.color = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        });
+
+        // Share Button
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.article-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        });
+
+        // Scroll to Top
+        const scrollTop = document.getElementById('scrollTop');
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Interactive Elements
+        document.querySelectorAll('.keyword').forEach(keyword => {
+            keyword.addEventListener('click', () => {
+                console.log('Keyword:', keyword.textContent);
+            });
+        });
+
+        document.querySelectorAll('.author-card').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Author clicked');
+            });
+        });
+
+        document.querySelectorAll('.related-card').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Related article clicked');
+            });
+        });
+    </script>
+</body>
+</html>

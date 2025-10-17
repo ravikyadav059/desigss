@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Multi-Author Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #198BEA;
+            --navy: #172A39;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-50: #F8FAFC;
+            --gray-100: #EEF2F7;
+            --gray-200: #E2E8F0;
+            --gray-600: #475569;
+            --blue-light: #3DA5F0;
+            --blue-pale: #E6F4FD;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--gray-50);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        /* Container */
+        .page-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(23, 42, 57, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .page-header {
+            background: var(--navy);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .logo-text {
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .header-btn {
+            padding: 0.625rem 1.25rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        /* Hero */
+        .hero-section {
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            padding: 4rem 3rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.05));
+        }
+
+        .hero-inner {
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--white);
+            padding: 2rem 3rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .stats-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-num {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: var(--blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem;
+            border-right: 1px solid var(--gray-200);
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            background: var(--blue);
+            color: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            font-weight: 800;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        /* Authors Grid - Handles 7+ authors */
+        .authors-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .authors-count {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Custom Scrollbar */
+        .authors-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .authors-grid::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 10px;
+        }
+
+        .authors-grid::-webkit-scrollbar-thumb {
+            background: var(--blue);
+            border-radius: 10px;
+        }
+
+        .author-card {
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .author-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(25, 139, 234, 0.15);
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--blue);
+        }
+
+        .author-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-title {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-affiliation {
+            font-size: 0.75rem;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .detail-box {
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 10px;
+            border-left: 4px solid var(--blue);
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-600);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Keywords */
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .keyword-tag {
+            padding: 0.625rem 1.25rem;
+            background: var(--blue-pale);
+            color: var(--blue);
+            border-radius: 24px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .keyword-tag:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        /* Abstract */
+        .abstract-text {
+            font-size: 1.0625rem;
+            line-height: 1.85;
+            color: var(--gray-600);
+        }
+
+        /* PDF Viewer */
+        .pdf-viewer {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .pdf-toolbar {
+            padding: 1rem;
+            background: var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pdf-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .pdf-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--gray-50);
+            padding: 3rem 2rem;
+        }
+
+        .sidebar-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--gray-200);
+        }
+
+        .sidebar-heading {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-btn:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .sidebar-btn-outline {
+            background: var(--white);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .sidebar-btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Citation Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(23, 42, 57, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--blue);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .citation-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .citation-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .citation-tab:hover {
+            color: var(--blue);
+        }
+
+        .citation-tab.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+
+        .citation-content {
+            display: none;
+        }
+
+        .citation-content.active {
+            display: block;
+        }
+
+        .citation-box {
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9375rem;
+            line-height: 1.8;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--navy);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        /* FAB */
+        .fab-group {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 99;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(25, 139, 234, 0.4);
+            transition: all 0.3s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            background: var(--navy);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-area {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                border-right: none;
+            }
+
+            .authors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-wrapper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .page-header, .hero-section, .stats-section, .main-content, .sidebar {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .authors-grid, .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="logo-section">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">Research Portal</div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="history.back()">← Back</button>
+                <button class="header-btn">Settings</button>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero-section">
+            <div class="hero-inner">
+                <span class="hero-tag">Research Article</span>
+                <h1 class="hero-title">A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing</h1>
+                <p class="hero-desc">Exploring advanced encryption techniques for secure cloud data processing and privacy preservation</p>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="stats-wrapper">
+                <div class="stat-box">
+                    <span class="stat-num" data-target="2847">0</span>
+                    <span class="stat-text">Views</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" data-target="1456">0</span>
+                    <span class="stat-text">Downloads</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" data-target="234">0</span>
+                    <span class="stat-text">Citations</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">4.8</span>
+                    <span class="stat-text">Impact</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Main -->
+            <main class="main-content">
+                <!-- Authors -->
+                <section class="article-section">
+                    <div class="section-header">
+                        <div class="section-number">01</div>
+                        <h2 class="section-title">Research Authors</h2>
+                    </div>
+                    <div class="authors-header">
+                        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--navy);">Author Team</h3>
+                        <span class="authors-count">8 Authors</span>
+                    </div>
+                    <div class="authors-grid">
+                        <!-- Author 1 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=25" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Hitesh Hitesh</h3>
+                            <p class="author-title">Lead Researcher</p>
+                            <p class="author-affiliation">Stanford University</p>
+                        </div>
+                        <!-- Author 2 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=26" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Darshan Darshan</h3>
+                            <p class="author-title">Co-Author</p>
+                            <p class="author-affiliation">MIT</p>
+                        </div>
+                        <!-- Author 3 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=27" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Dr. Sarah Johnson</h3>
+                            <p class="author-title">Research Scientist</p>
+                            <p class="author-affiliation">Harvard University</p>
+                        </div>
+                        <!-- Author 4 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=28" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Prof. Michael Chen</h3>
+                            <p class="author-title">Principal Investigator</p>
+                            <p class="author-affiliation">UC Berkeley</p>
+                        </div>
+                        <!-- Author 5 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=29" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Dr. Emily Rodriguez</h3>
+                            <p class="author-title">Senior Researcher</p>
+                            <p class="author-affiliation">Oxford University</p>
+                        </div>
+                        <!-- Author 6 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=30" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Dr. James Wilson</h3>
+                            <p class="author-title">Associate Professor</p>
+                            <p class="author-affiliation">Cambridge University</p>
+                        </div>
+                        <!-- Author 7 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=31" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Dr. Lisa Anderson</h3>
+                            <p class="author-title">Research Fellow</p>
+                            <p class="author-affiliation">Yale University</p>
+                        </div>
+                        <!-- Author 8 -->
+                        <div class="author-card">
+                            <img src="https://i.pravatar.cc/150?img=32" class="author-avatar" alt="Author">
+                            <h3 class="author-name">Prof. David Kim</h3>
+                            <p class="author-title">Department Head</p>
+                            <p class="author-affiliation">Princeton University</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Details -->
+                <section class="article-section">
+                    <div class="section-header">
+                        <div class="section-number">02</div>
+                        <h2 class="section-title">Publication Details</h2>
+                    </div>
+                    <div class="details-grid">
+                        <div class="detail-box">
+                            <div class="detail-label">Journal Name</div>
+                            <div class="detail-value">International Journal</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="detail-label">Volume & Issue</div>
+                            <div class="detail-value">Vol. 1, No. 1</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="detail-label">Pages</div>
+                            <div class="detail-value">20-23</div>
+                        </div>
+                        <div class="detail-box">
+                            <div class="detail-label">Published</div>
+                            <div class="detail-value">August 2024</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Keywords -->
+                <section class="article-section">
+                    <div class="section-header">
+                        <div class="section-number">03</div>
+                        <h2 class="section-title">Keywords</h2>
+                    </div>
+                    <div class="keywords-list">
+                        <span class="keyword-tag">Homomorphic Encryption</span>
+                        <span class="keyword-tag">Cloud Computing</span>
+                        <span class="keyword-tag">Data Security</span>
+                        <span class="keyword-tag">Privacy</span>
+                        <span class="keyword-tag">Cryptography</span>
+                    </div>
+                </section>
+
+                <!-- Abstract -->
+                <section class="article-section">
+                    <div class="section-header">
+                        <div class="section-number">04</div>
+                        <h2 class="section-title">Abstract</h2>
+                    </div>
+                    <p class="abstract-text">
+                        This survey paper explores the homomorphic encryption approach for ensuring data security in cloud computing environments. We investigate various encryption techniques that allow computations on encrypted data without decryption.
+                    </p>
+                </section>
+
+                <!-- PDF -->
+                <section class="article-section">
+                    <div class="section-header">
+                        <div class="section-number">05</div>
+                        <h2 class="section-title">Document Preview</h2>
+                    </div>
+                    <div class="pdf-viewer">
+                        <div class="pdf-toolbar">
+                            <div class="pdf-controls">
+                                <button class="pdf-btn">−</button>
+                                <button class="pdf-btn">+</button>
+                                <button class="pdf-btn">⛶</button>
+                            </div>
+                            <span style="font-size: 0.875rem; color: var(--gray-600); font-weight: 600;">Page 1 of 4</span>
+                        </div>
+                        <iframe class="pdf-frame" src="about:blank"></iframe>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-box">
+                    <h3 class="sidebar-heading">Actions</h3>
+                    <button class="sidebar-btn">
+                        <span>📄</span>
+                        <span>Download PDF</span>
+                    </button>
+                    <button class="sidebar-btn-outline sidebar-btn" id="citeBtn">
+                        <span>📋</span>
+                        <span>Get Citation</span>
+                    </button>
+                    <button class="sidebar-btn-outline sidebar-btn" id="linkBtn">
+                        <span>🔗</span>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Cite This Article</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="citation-tabs">
+                    <button class="citation-tab active" onclick="switchTab('apa')">APA</button>
+                    <button class="citation-tab" onclick="switchTab('mla')">MLA</button>
+                    <button class="citation-tab" onclick="switchTab('chicago')">Chicago</button>
+                    <button class="citation-tab" onclick="switchTab('bibtex')">BibTeX</button>
+                </div>
+
+                <div class="citation-content active" id="apa">
+                    <div class="citation-box">Hitesh, H., Darshan, D., Johnson, S., Chen, M., Rodriguez, E., Wilson, J., Anderson, L., & Kim, D. (2024). A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing. <i>International Journal</i>, 1(1), 20-23. http://127.0.0.1:8000/publication-detail/a-survey-of-the-homomorphic-encryption-approach-fo--983</div>
+                    <button class="copy-btn" onclick="copyCitation('apa')">
+                        <span>📋</span>
+                        <span id="copyApa">Copy APA</span>
+                    </button>
+                </div>
+
+                <div class="citation-content" id="mla">
+                    <div class="citation-box">Hitesh, Hitesh, et al. "A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing." <i>International Journal</i>, vol. 1, no. 1, Aug. 2024, pp. 20-23.</div>
+                    <button class="copy-btn" onclick="copyCitation('mla')">
+                        <span>📋</span>
+                        <span id="copyMla">Copy MLA</span>
+                    </button>
+                </div>
+
+                <div class="citation-content" id="chicago">
+                    <div class="citation-box">Hitesh, Hitesh, Darshan Darshan, Sarah Johnson, Michael Chen, Emily Rodriguez, James Wilson, Lisa Anderson, and David Kim. "A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing". <i>International Journal</i> 1, no. 1 (August 2024): 20-23.</div>
+                    <button class="copy-btn" onclick="copyCitation('chicago')">
+                        <span>📋</span>
+                        <span id="copyChicago">Copy Chicago</span>
+                    </button>
+                </div>
+
+                <div class="citation-content" id="bibtex">
+                    <div class="citation-box">@article{hitesh2024survey,
+  title={A Survey of the Homomorphic Encryption Approach for Data Security in Cloud Computing},
+  author={Hitesh, Hitesh and Darshan, Darshan and Johnson, Sarah and Chen, Michael and Rodriguez, Emily and Wilson, James and Anderson, Lisa and Kim, David},
+  journal={International Journal},
+  volume={1},
+  number={1},
+  pages={20--23},
+  year={2024},
+  month={Aug}
+}</div>
+                    <button class="copy-btn" onclick="copyCitation('bibtex')">
+                        <span>📋</span>
+                        <span id="copyBibtex">Copy BibTeX</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="fab-group">
+        <button class="fab" id="shareBtn" title="Share">⤴</button>
+        <button class="fab" id="topBtn" title="Top">↑</button>
+    </div>
+
+    <script>
+        const animateNum = (el, target) => {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    if (target) {
+                        animateNum(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target]').forEach(stat => observer.observe(stat));
+
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        document.getElementById('citeBtn').addEventListener('click', openModal);
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modalOverlay') closeModal();
+        });
+
+        function switchTab(format) {
+            document.querySelectorAll('.citation-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.citation-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(format).classList.add('active');
+        }
+
+        function copyCitation(format) {
+            const box = document.querySelector(`#${format} .citation-box`);
+            const text = box.textContent.trim();
+            const btnText = document.getElementById(`copy${format.charAt(0).toUpperCase() + format.slice(1)}`);
+            const btn = event.target.closest('.copy-btn');
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btnText.textContent;
+                btnText.textContent = 'Copied!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btnText.textContent = orig;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        document.getElementById('linkBtn').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(window.location.href);
+            alert('Link copied!');
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.hero-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        document.getElementById('topBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

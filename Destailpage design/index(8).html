@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Bento Grid Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --white: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --secondary: #a78bfa;
+            --dark: #f1f5f9;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-600: #cbd5e1;
+            --gray-800: #f1f5f9;
+            --white: #0f172a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Layout Container */
+        .page-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2rem;
+        }
+
+        .site-logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .site-tagline {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.125rem;
+        }
+
+        .theme-switch {
+            margin-top: 2rem;
+            padding: 0.75rem;
+            background: var(--gray-100);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-switch:hover {
+            background: var(--gray-200);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .page-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .bento-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .bento-item:hover::before {
+            opacity: 0.05;
+        }
+
+        .bento-item > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Bento Grid Sizes */
+        .span-2 { grid-column: span 2; }
+        .span-3 { grid-column: span 3; }
+        .span-4 { grid-column: span 4; }
+        .span-6 { grid-column: span 6; }
+        .row-span-2 { grid-row: span 2; }
+
+        /* Stats Cards */
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Card Headers */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Authors Grid */
+        .authors-container {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .author-avatar-box {
+            text-align: center;
+            flex: 1;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 0.5rem;
+            border: 3px solid var(--primary);
+        }
+
+        .author-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-role {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        /* Info Items */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .info-item-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gray-100);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-item-content h4 {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item-content p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Keywords */
+        .keywords-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .keyword-badge {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--dark);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .keyword-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Action Buttons */
+        .actions-group {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        /* Abstract Text */
+        .abstract-text {
+            font-size: 0.9375rem;
+            line-height: 1.8;
+            color: var(--gray-600);
+        }
+
+        /* PDF Viewer */
+        .pdf-wrapper {
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .pdf-controls {
+            padding: 1rem;
+            background: var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .pdf-iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        /* Related Cards */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .related-card {
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .related-card h4 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .related-card p {
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+        }
+
+        /* Floating Actions */
+        .fab-group {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 999;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+        }
+
+        /* Progress Bar */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 280px;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform-origin: left;
+            z-index: 999;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .progress {
+                left: 0;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .span-2, .span-3, .span-4, .span-6 {
+                grid-column: span 2;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .span-2, .span-3, .span-4, .span-6 {
+                grid-column: span 1;
+            }
+
+            .authors-container {
+                flex-direction: column;
+            }
+
+            .actions-group {
+                flex-direction: column;
+            }
+
+            .fab-group {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .bento-item {
+            animation: fadeIn 0.6s ease both;
+            animation-delay: calc(var(--index) * 0.05s);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress" id="progress"></div>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="site-logo">Research Hub</div>
+                <div class="site-tagline">Academic Journal</div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <span class="nav-icon">📄</span>
+                            Article Details
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">👥</span>
+                            Authors
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📚</span>
+                            References
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">💾</span>
+                            Downloads
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">🔗</span>
+                            Related
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="theme-switch" id="themeToggle">
+                <span style="font-size: 0.875rem; font-weight: 600;">Theme</span>
+                <span id="themeIcon">🌙</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#">Home</a> / <a href="#">Articles</a> / Current Article
+                </div>
+                <h1 class="page-title">
+                    Advanced Machine Learning Techniques for Predictive Analytics in Healthcare Systems
+                </h1>
+                <div class="page-meta">
+                    <span>📅 October 15, 2025</span>
+                    <span>⏱️ 12 min read</span>
+                    <span>🔬 Research Article</span>
+                </div>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="bento-grid">
+                <!-- Stats -->
+                <div class="bento-item stat-card" style="--index: 0">
+                    <span class="stat-value" data-count="2847">0</span>
+                    <span class="stat-label">Total Views</span>
+                </div>
+                <div class="bento-item stat-card" style="--index: 1">
+                    <span class="stat-value" data-count="1456">0</span>
+                    <span class="stat-label">Downloads</span>
+                </div>
+                <div class="bento-item stat-card" style="--index: 2">
+                    <span class="stat-value" data-count="234">0</span>
+                    <span class="stat-label">Citations</span>
+                </div>
+                <div class="bento-item stat-card" style="--index: 3">
+                    <span class="stat-value">4.8</span>
+                    <span class="stat-label">Impact Score</span>
+                </div>
+
+                <!-- Authors -->
+                <div class="bento-item span-3" style="--index: 4">
+                    <div class="card-header">
+                        <div class="card-icon">👥</div>
+                        <h3 class="card-title">Authors</h3>
+                    </div>
+                    <div class="authors-container">
+                        <div class="author-avatar-box">
+                            <img src="https://i.pravatar.cc/150?img=35" alt="Author" class="avatar">
+                            <div class="author-name">Dr. Sarah Johnson</div>
+                            <div class="author-role">Lead Researcher</div>
+                        </div>
+                        <div class="author-avatar-box">
+                            <img src="https://i.pravatar.cc/150?img=36" alt="Author" class="avatar">
+                            <div class="author-name">Prof. Michael Chen</div>
+                            <div class="author-role">Principal Investigator</div>
+                        </div>
+                        <div class="author-avatar-box">
+                            <img src="https://i.pravatar.cc/150?img=50" alt="Author" class="avatar">
+                            <div class="author-name">Dr. Emily Rodriguez</div>
+                            <div class="author-role">Co-Author</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publication Info -->
+                <div class="bento-item span-3 row-span-2" style="--index: 5">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h3 class="card-title">Publication Details</h3>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <div class="info-item-icon">📚</div>
+                            <div class="info-item-content">
+                                <h4>Journal</h4>
+                                <p>International Journal of Medical Research</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-icon">📖</div>
+                            <div class="info-item-content">
+                                <h4>Issue</h4>
+                                <p>Volume 1, Issue 1</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-icon">📄</div>
+                            <div class="info-item-content">
+                                <h4>Pages</h4>
+                                <p>20-23</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-icon">🏷️</div>
+                            <div class="info-item-content">
+                                <h4>Type</h4>
+                                <p>Research Article</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keywords -->
+                <div class="bento-item span-6" style="--index: 6">
+                    <div class="card-header">
+                        <div class="card-icon">🏷️</div>
+                        <h3 class="card-title">Keywords</h3>
+                    </div>
+                    <div class="keywords-grid">
+                        <span class="keyword-badge">Machine Learning</span>
+                        <span class="keyword-badge">Healthcare Analytics</span>
+                        <span class="keyword-badge">Predictive Models</span>
+                        <span class="keyword-badge">Deep Learning</span>
+                        <span class="keyword-badge">Medical AI</span>
+                        <span class="keyword-badge">Data Science</span>
+                        <span class="keyword-badge">Patient Care</span>
+                        <span class="keyword-badge">Clinical Research</span>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="bento-item span-6" style="--index: 7">
+                    <div class="card-header">
+                        <div class="card-icon">💾</div>
+                        <h3 class="card-title">Downloads & Actions</h3>
+                    </div>
+                    <div class="actions-group">
+                        <button class="btn btn-primary">📄 Download PDF</button>
+                        <button class="btn btn-secondary">📋 Get Citation</button>
+                        <button class="btn btn-secondary" id="copyLink">🔗 Copy Link</button>
+                    </div>
+                </div>
+
+                <!-- Abstract -->
+                <div class="bento-item span-6" style="--index: 8">
+                    <div class="card-header">
+                        <div class="card-icon">📝</div>
+                        <h3 class="card-title">Abstract</h3>
+                    </div>
+                    <p class="abstract-text">
+                        This research paper explores the implementation of advanced machine learning techniques in healthcare systems for predictive analytics. We investigate various algorithms including deep neural networks, random forests, and support vector machines to predict patient outcomes and optimize treatment plans. Our study demonstrates that ensemble methods achieve superior performance with an accuracy of 94.7% in predicting patient readmission rates.
+                    </p>
+                </div>
+
+                <!-- PDF Preview -->
+                <div class="bento-item span-6" style="--index: 9">
+                    <div class="card-header">
+                        <div class="card-icon">📄</div>
+                        <h3 class="card-title">Document Preview</h3>
+                    </div>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-controls">
+                            <div class="control-group">
+                                <button class="control-btn">−</button>
+                                <button class="control-btn">+</button>
+                                <button class="control-btn">⛶</button>
+                            </div>
+                            <span style="font-size: 0.8125rem; color: var(--gray-600);">Page 1 of 4</span>
+                        </div>
+                        <iframe class="pdf-iframe" src="about:blank"></iframe>
+                    </div>
+                </div>
+
+                <!-- Related Articles -->
+                <div class="bento-item span-6" style="--index: 10">
+                    <div class="card-header">
+                        <div class="card-icon">🔗</div>
+                        <h3 class="card-title">Related Research</h3>
+                    </div>
+                    <div class="related-grid">
+                        <div class="related-card">
+                            <h4>Deep Learning in Medical Imaging</h4>
+                            <p>Volume 2, Issue 3 • 2024</p>
+                        </div>
+                        <div class="related-card">
+                            <h4>Patient Risk Assessment Models</h4>
+                            <p>Volume 1, Issue 2 • 2024</p>
+                        </div>
+                        <div class="related-card">
+                            <h4>AI-Driven Healthcare Systems</h4>
+                            <p>Volume 3, Issue 1 • 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Actions -->
+    <div class="fab-group">
+        <button class="fab" id="shareBtn" title="Share">⤴</button>
+        <button class="fab" id="scrollTop" title="Top">↑</button>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const theme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Progress Bar
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight);
+            progress.style.transform = `scaleX(${scrolled})`;
+        });
+
+        // Animate Stats
+        const animateCounter = (el, target) => {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    if (target) {
+                        animateCounter(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-count]').forEach(stat => observer.observe(stat));
+
+        // Copy Link
+        document.getElementById('copyLink').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                const btn = document.getElementById('copyLink');
+                const original = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => { btn.textContent = original; }, 2000);
+            } catch (err) {
+                console.error('Copy failed');
+            }
+        });
+
+        // Share
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.page-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        // Scroll Top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Interactive Elements
+        document.querySelectorAll('.keyword-badge').forEach(badge => {
+            badge.addEventListener('click', () => console.log('Keyword:', badge.textContent));
+        });
+
+        document.querySelectorAll('.related-card').forEach(card => {
+            card.addEventListener('click', () => console.log('Related clicked'));
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

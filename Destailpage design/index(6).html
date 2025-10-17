@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Magazine Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-ink: #0a0a0a;
+            --color-charcoal: #2d2d2d;
+            --color-slate: #64748b;
+            --color-stone: #78716c;
+            --color-sage: #84cc16;
+            --color-amber: #f59e0b;
+            --color-emerald: #10b981;
+            --color-white: #ffffff;
+            --color-paper: #fefefe;
+            --color-cream: #faf8f5;
+            --color-mist: #f5f5f4;
+        }
+
+        [data-theme="dark"] {
+            --color-ink: #fafafa;
+            --color-charcoal: #e5e5e5;
+            --color-slate: #94a3b8;
+            --color-paper: #1a1a1a;
+            --color-cream: #262626;
+            --color-mist: #404040;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--color-cream);
+            color: var(--color-ink);
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--color-ink);
+            color: var(--color-white);
+            padding: 0.625rem 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-name {
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            color: var(--color-white);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--color-white);
+        }
+
+        .back-link {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.375rem 0.875rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Hero Split Screen */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 85vh;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero-left {
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .article-category {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-amber);
+            margin-bottom: 1.5rem;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--color-ink);
+        }
+
+        .article-excerpt {
+            font-size: 1.125rem;
+            color: var(--color-slate);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.8125rem;
+            color: var(--color-stone);
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            padding: 0.875rem 2rem;
+            background: var(--color-ink);
+            color: var(--color-white);
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .primary-btn:hover {
+            background: var(--color-charcoal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .outline-btn {
+            padding: 0.875rem 2rem;
+            background: transparent;
+            color: var(--color-ink);
+            border: 2px solid var(--color-ink);
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .outline-btn:hover {
+            background: var(--color-ink);
+            color: var(--color-white);
+        }
+
+        .hero-right {
+            background: var(--color-mist);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .stats-cluster {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--color-paper);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-ink);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-slate);
+        }
+
+        .highlight-box {
+            background: var(--color-amber);
+            color: var(--color-ink);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-box h3 {
+            font-size: 0.875rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box p {
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Content Section */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-block {
+            background: var(--color-paper);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--color-ink);
+            display: inline-block;
+        }
+
+        /* Authors Layout */
+        .authors-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .author-block {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--color-cream);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .author-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .author-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--color-ink);
+        }
+
+        .author-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-title {
+            font-size: 0.8125rem;
+            color: var(--color-slate);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Asymmetric Info Grid */
+        .info-asymmetric {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-tile {
+            padding: 2rem;
+            background: var(--color-cream);
+            border-left: 4px solid var(--color-amber);
+            transition: all 0.3s ease;
+        }
+
+        .info-tile:hover {
+            border-left-color: var(--color-sage);
+            transform: translateX(5px);
+        }
+
+        .info-tile h4 {
+            font-size: 0.75rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-slate);
+            margin-bottom: 0.75rem;
+        }
+
+        .info-tile p {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-ink);
+        }
+
+        /* Keywords */
+        .keywords-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.25rem;
+            background: var(--color-paper);
+            border: 1px solid var(--color-ink);
+            font-size: 0.8125rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            background: var(--color-ink);
+            color: var(--color-white);
+        }
+
+        /* Abstract Section */
+        .abstract-content {
+            margin-top: 2rem;
+            font-size: 1rem;
+            line-height: 1.9;
+            columns: 2;
+            column-gap: 3rem;
+            text-align: justify;
+        }
+
+        /* Document Preview */
+        .doc-preview {
+            margin-top: 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .doc-toolbar {
+            padding: 1rem;
+            background: var(--color-mist);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tool-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--color-paper);
+            border: 1px solid rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            background: var(--color-ink);
+            color: var(--color-white);
+        }
+
+        .doc-frame {
+            width: 100%;
+            height: 700px;
+            border: none;
+            background: #f5f5f5;
+        }
+
+        /* Related Grid */
+        .related-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .related-main {
+            padding: 2rem;
+            background: var(--color-cream);
+            border-left: 4px solid var(--color-emerald);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-main:hover {
+            transform: translateX(5px);
+        }
+
+        .related-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .related-item {
+            padding: 1.5rem;
+            background: var(--color-cream);
+            border-left: 4px solid var(--color-slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-item:hover {
+            border-left-color: var(--color-amber);
+            transform: translateX(5px);
+        }
+
+        .related-item h4 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .related-item p {
+            font-size: 0.75rem;
+            color: var(--color-slate);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Floating Share */
+        .share-float {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--color-ink);
+            color: var(--color-white);
+            border: none;
+            font-size: 1.125rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+            background: var(--color-charcoal);
+        }
+
+        /* Progress */
+        .read-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--color-amber);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-right {
+                border-left: none;
+                border-top: 1px solid rgba(0,0,0,0.1);
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .authors-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .info-asymmetric {
+                grid-template-columns: 1fr;
+            }
+
+            .abstract-content {
+                columns: 1;
+            }
+
+            .related-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .section-block {
+                padding: 2rem 1.5rem;
+            }
+
+            .share-float {
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .float-btn {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="read-progress" id="readProgress"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="site-name">Research Quarterly</div>
+            <div class="top-actions">
+                <a href="#" class="back-link">← Articles</a>
+                <button class="icon-btn" id="themeBtn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Split Screen -->
+    <section class="hero-split">
+        <div class="hero-left">
+            <div class="article-category">🔬 Medical Research • Peer Reviewed</div>
+            <h1 class="main-title">Advanced Machine Learning Techniques for Predictive Analytics in Healthcare Systems</h1>
+            <p class="article-excerpt">
+                An in-depth exploration of cutting-edge ML algorithms and their transformative impact on patient care delivery and clinical decision-making processes.
+            </p>
+            <div class="meta-row">
+                <div class="meta-item">📅 October 15, 2025</div>
+                <div class="meta-item">⏱️ 12 min read</div>
+                <div class="meta-item">🎓 Research</div>
+            </div>
+            <div class="action-row">
+                <button class="primary-btn">📄 Download PDF</button>
+                <button class="outline-btn" id="copyBtn">🔗 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="stats-cluster">
+                <div class="stat-box">
+                    <span class="stat-number" data-target="2847">0</span>
+                    <span class="stat-text">Views</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" data-target="1456">0</span>
+                    <span class="stat-text">Downloads</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" data-target="234">0</span>
+                    <span class="stat-text">Citations</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">4.8</span>
+                    <span class="stat-text">Impact</span>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h3>Key Finding</h3>
+                <p>Ensemble methods achieved 94.7% accuracy in predicting patient readmission rates across 50,000+ patient records.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Authors -->
+        <section class="section-block">
+            <h2 class="section-heading">Authors</h2>
+            <div class="authors-layout">
+                <div class="author-block">
+                    <img src="https://i.pravatar.cc/150?img=30" alt="Author" class="author-img">
+                    <div class="author-name">Dr. Sarah Johnson</div>
+                    <div class="author-title">Lead Researcher</div>
+                </div>
+                <div class="author-block">
+                    <img src="https://i.pravatar.cc/150?img=31" alt="Author" class="author-img">
+                    <div class="author-name">Prof. Michael Chen</div>
+                    <div class="author-title">Principal Investigator</div>
+                </div>
+                <div class="author-block">
+                    <img src="https://i.pravatar.cc/150?img=49" alt="Author" class="author-img">
+                    <div class="author-name">Dr. Emily Rodriguez</div>
+                    <div class="author-title">Co-Author</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Info -->
+        <section class="section-block">
+            <h2 class="section-heading">Publication Details</h2>
+            <div class="info-asymmetric">
+                <div class="info-tile">
+                    <h4>Journal Name</h4>
+                    <p>International Journal of Medical Research</p>
+                </div>
+                <div class="info-tile">
+                    <h4>Issue</h4>
+                    <p>Vol. 1, Issue 1</p>
+                </div>
+                <div class="info-tile">
+                    <h4>Pages</h4>
+                    <p>20-23</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keywords -->
+        <section class="section-block">
+            <h2 class="section-heading">Keywords</h2>
+            <div class="keywords-flow">
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Healthcare Analytics</span>
+                <span class="tag">Predictive Modeling</span>
+                <span class="tag">Deep Learning</span>
+                <span class="tag">Clinical AI</span>
+                <span class="tag">Patient Outcomes</span>
+                <span class="tag">Data Science</span>
+                <span class="tag">Medical Informatics</span>
+            </div>
+        </section>
+
+        <!-- Abstract -->
+        <section class="section-block">
+            <h2 class="section-heading">Abstract</h2>
+            <div class="abstract-content">
+                This research paper explores the implementation of advanced machine learning techniques in healthcare systems for predictive analytics. We investigate various algorithms including deep neural networks, random forests, and support vector machines to predict patient outcomes and optimize treatment plans. Our study demonstrates that ensemble methods achieve superior performance with an accuracy of 94.7% in predicting patient readmission rates. The findings suggest that integrating these predictive models into clinical workflows can significantly improve patient care quality while reducing healthcare costs. We conducted a comprehensive analysis across multiple healthcare facilities involving over 50,000 patient records. The results highlight the transformative potential of AI-driven healthcare solutions in modern medical practice.
+            </div>
+        </section>
+
+        <!-- Document Preview -->
+        <section class="section-block">
+            <h2 class="section-heading">Document Preview</h2>
+            <div class="doc-preview">
+                <div class="doc-toolbar">
+                    <div class="toolbar-group">
+                        <button class="tool-btn">−</button>
+                        <button class="tool-btn">+</button>
+                        <button class="tool-btn">⛶</button>
+                    </div>
+                    <span style="font-size: 0.8125rem; color: var(--color-slate);">Page 1 of 4</span>
+                </div>
+                <iframe class="doc-frame" src="about:blank"></iframe>
+            </div>
+        </section>
+
+        <!-- Related Articles -->
+        <section class="section-block">
+            <h2 class="section-heading">Related Research</h2>
+            <div class="related-layout">
+                <div class="related-main">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Deep Learning Applications in Medical Imaging Analysis</h3>
+                    <p style="color: var(--color-slate); margin-bottom: 1rem;">An extensive review of convolutional neural networks and their applications in diagnostic imaging.</p>
+                    <p style="font-size: 0.75rem; color: var(--color-stone);">Volume 2, Issue 3 • 2024</p>
+                </div>
+                <div class="related-side">
+                    <div class="related-item">
+                        <h4>Predictive Models for Patient Risk Assessment</h4>
+                        <p>Vol. 1, Issue 2 • 2024</p>
+                    </div>
+                    <div class="related-item">
+                        <h4>AI-Driven Healthcare Systems</h4>
+                        <p>Vol. 3, Issue 1 • 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Share -->
+    <div class="share-float">
+        <button class="float-btn" id="shareBtn" title="Share Article">⤴</button>
+        <button class="float-btn" id="scrollTop" title="Scroll Top">↑</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const theme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Read Progress
+        const readProgress = document.getElementById('readProgress');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / scrollHeight) * 100;
+            readProgress.style.width = progress + '%';
+        });
+
+        // Animate Stats
+        const animateStat = (el, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    if (target) {
+                        animateStat(entry.target, target);
+                        statsObserver.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target]').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        // Copy Link
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✓ Copied!';
+                setTimeout(() => { copyBtn.textContent = original; }, 2000);
+            } catch (err) {
+                console.error('Copy failed');
+            }
+        });
+
+        // Share
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.querySelector('.main-title').textContent,
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        // Scroll Top
+        const scrollTop = document.getElementById('scrollTop');
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Interactive Elements
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', () => console.log('Keyword:', tag.textContent));
+        });
+
+        document.querySelectorAll('.author-block').forEach(block => {
+            block.addEventListener('click', () => console.log('Author clicked'));
+        });
+
+        document.querySelectorAll('.related-item, .related-main').forEach(item => {
+            item.addEventListener('click', () => console.log('Related clicked'));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail Page</title>
+    <style>
+        /* Refreshed Global Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #2563eb; /* Blue accent */
+            --secondary-color: #1e40af;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --bg-dark: #1f2937; /* New dark mode color */
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--bg-light);
+        }
+        /* Header Navigation */
+        .navbar {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-md);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--bg-light); color: var(--text-dark); text-decoration: none; border-radius: 0.5rem; transition: all 0.3s ease; font-weight: 500; }
+        .back-btn:hover { background: var(--primary-color); color: white; transform: translateX(-5px); }
+        .dark-mode-toggle { margin-left: 1rem; background: none; border: none; color: var(--text-dark); cursor: pointer; font-size: 1rem; }
+        /* Main Content */
+        .main-content { padding: 3rem 0; }
+        .article-header { background: var(--bg-white); padding: 3rem; border-radius: 1rem; box-shadow: var(--shadow-lg); margin-bottom: 2rem; animation: fadeInUp 0.6s ease-out; }
+        .label { font-size: 0.875rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .label::before { content: ''; width: 4px; height: 16px; background: var(--primary-color); border-radius: 2px; }
+        .paper-title { font-size: 2.5rem; font-weight: 700; color: var(--text-dark); line-height: 1.3; margin-bottom: 2rem; animation: fadeIn 0.8s ease-out 0.2s both; }
+        /* Authors Section */
+        .authors-section { background: var(--bg-white); padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md); margin-bottom: 2rem; animation: fadeInUp 0.6s ease-out 0.2s both; }
+        .authors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+        .author-card { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 0.75rem; transition: all 0.3s ease; cursor: pointer; }
+        .author-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .author-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color); }
+        .author-name { font-weight: 600; font-size: 1rem; }
+        /* Metadata Grid */
+        .metadata-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .meta-card { background: var(--bg-white); padding: 1.5rem; border-radius: 1rem; box-shadow: var(--shadow-md); border-left: 4px solid var(--primary-color); transition: all 0.3s ease; }
+        .meta-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); }
+        .meta-value { font-size: 1.125rem; font-weight: 600; color: var(--text-dark); margin-top: 0.5rem; }
+        /* Download Actions */
+        .actions-section { background: var(--bg-white); padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md); margin-bottom: 2rem; animation: fadeInUp 0.6s ease-out 0.6s both; }
+        .download-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary { background: var(--primary-color); color: white; box-shadow: var(--shadow-md); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-xl); }
+        .btn-secondary { background: var(--bg-light); color: var(--text-dark); border: 2px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--text-dark); color: white; border-color: var(--text-dark); transform: translateY(-3px); }
+        /* Abstract Section */
+        .abstract-section { background: var(--bg-white); padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md); margin-bottom: 2rem; animation: fadeInUp 0.6s ease-out 0.8s both; }
+        .abstract-content { font-size: 1.0625rem; line-height: 1.8; color: var(--text-dark); margin-top: 1rem; text-align: justify; }
+        /* PDF Preview Section */
+        .pdf-preview-section { background: var(--bg-white); padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md); animation: fadeInUp 0.6s ease-out 1s both; }
+        .pdf-container { margin-top: 1.5rem; border-radius: 0.75rem; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--bg-light); }
+        .pdf-iframe { width: 100%; height: 600px; border: none; }
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .paper-title { font-size: 1.75rem; }
+            .authors-grid, .metadata-grid, .download-buttons { grid-template-columns: 1fr; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">Research Journal</div>
+                <a href="#" class="back-btn">← Back to Articles</a>
+                <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="container">
+            <div class="article-header">
+                <div class="label">Paper Title</div>
+                <h1 class="paper-title">Advanced Machine Learning Techniques for Predictive Analytics in Healthcare Systems</h1>
+                <div class="citation-count">📊 234 Citations</div>
+            </div>
+            <!-- Authors Section -->
+            <div class="authors-section">
+                <div class="label">Authors</div>
+                <div class="authors-grid">
+                    <div class="author-card">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Dr. Sarah Johnson" class="author-avatar">
+                        <div class="author-name">Dr. Sarah Johnson</div>
+                    </div>
+                    <!-- Add more authors as needed -->
+                </div>
+            </div>
+            <!-- Metadata Grid -->
+            <div class="metadata-grid">
+                <div class="meta-card">
+                    <div class="label">Article Type</div>
+                    <div class="meta-value">Research Article</div>
+                </div>
+                <div class="meta-card">
+                    <div class="label">Journal</div>
+                    <div class="meta-value">International Journal of Medical Research</div>
+                </div>
+                <div class="meta-card">
+                    <div class="label">Issue</div>
+                    <div class="meta-value">Volume: 1 | Issue: 1 | Page: 20-23</div>
+                </div>
+                <div class="meta-card">
+                    <div class="label">Published On</div>
+                    <div class="meta-value">October 15, 2025</div>
+                </div>
+            </div>
+            <!-- Download Actions -->
+            <div class="actions-section">
+                <div class="label">Downloads</div>
+                <div class="download-buttons">
+                    <button class="btn btn-primary">📥 Full PDF</button>
+                    <button class="btn btn-secondary">📋 Citation</button>
+                    <button class="btn btn-secondary" id="copyLink">🔗 Copy Link</button>
+                </div>
+            </div>
+            <!-- Abstract Section -->
+            <div class="abstract-section">
+                <div class="label">Abstract</div>
+                <div class="abstract-content">This research paper explores...</div>
+            </div>
+            <!-- PDF Preview Section -->
+            <div class="pdf-preview-section">
+                <div class="label">Uploaded Document Preview</div>
+                <div class="pdf-container">
+                    <iframe class="pdf-iframe" src="https://docs.google.com/viewer?url=https://example.com/sample.pdf&embedded=true" title="PDF Preview"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const toggleBtn = document.querySelector('.dark-mode-toggle');
+            toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+        document.getElementById('copyLink').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        });
+        // Add more JS as needed from your original code
+    </script>
+</body>
+</html>
+
+This refreshed design builds on your code while making it more polished. If you'd like further changes (e.g., specific colors, additional features, or tweaks), just let me know!

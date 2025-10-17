@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Stacked Cards Scroll</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1e3a8a;
+            --blue: #3b82f6;
+            --teal: #14b8a6;
+            --purple: #8b5cf6;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-600: #475569;
+            --white: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --navy: #60a5fa;
+            --dark: #f8fafc;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --white: #0f172a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--gray-50);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Fixed Header */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .header-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* Hero Intro */
+        .hero-intro {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Stacked Cards Container */
+        .cards-container {
+            min-height: 400vh;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .card-stack {
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stacked-card {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            right: 2rem;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            transform-origin: center top;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .card-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .card-title-section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--gray-600);
+            font-size: 1rem;
+        }
+
+        .card-body {
+            font-size: 1.0625rem;
+            line-height: 1.8;
+            color: var(--gray-600);
+        }
+
+        /* Authors Layout */
+        .authors-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .author-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--gray-50);
+            border-radius: 16px;
+        }
+
+        .author-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--navy);
+        }
+
+        .author-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-role {
+            font-size: 0.9375rem;
+            color: var(--gray-600);
+        }
+
+        /* Details Table */
+        .details-table {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            width: 35%;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: var(--gray-600);
+        }
+
+        /* Keywords */
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .keyword {
+            padding: 0.625rem 1.25rem;
+            background: var(--gray-100);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .keyword:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            padding: 1.25rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .action-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+
+        .action-btn-secondary {
+            background: var(--gray-100);
+            color: var(--dark);
+        }
+
+        .action-btn-secondary:hover {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        .btn-icon {
+            font-size: 2rem;
+        }
+
+        /* PDF Viewer */
+        .pdf-viewer {
+            margin-top: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-100);
+        }
+
+        .pdf-controls {
+            padding: 1rem;
+            background: var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pdf-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .pdf-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Share FAB */
+        .fab-group {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 999;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.4);
+            transition: all 0.3s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        /* Progress */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--navy);
+            z-index: 10000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .authors-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .stacked-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress -->
+    <div class="progress" id="progress"></div>
+
+    <!-- Fixed Header -->
+    <header class="fixed-header">
+        <div class="header-brand">Research Portal</div>
+        <div class="header-controls">
+            <button class="header-btn" onclick="history.back()">← Back</button>
+            <button class="header-btn" id="themeBtn">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-intro">
+        <div class="hero-content">
+            <span class="hero-label">Research Article</span>
+            <h1 class="hero-title">Advanced Machine Learning for Healthcare Analytics</h1>
+            <p class="hero-text">Exploring AI-driven predictive models that transform patient care delivery</p>
+            
+            <div class="hero-stats">
+                <div>
+                    <span class="hero-stat-value" data-target="2847">0</span>
+                    <span class="hero-stat-label">Views</span>
+                </div>
+                <div>
+                    <span class="hero-stat-value" data-target="1456">0</span>
+                    <span class="hero-stat-label">Downloads</span>
+                </div>
+                <div>
+                    <span class="hero-stat-value" data-target="234">0</span>
+                    <span class="hero-stat-label">Citations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stacked Cards -->
+    <div class="cards-container">
+        <div class="card-stack">
+            <!-- Card 1: Authors -->
+            <div class="stacked-card" data-index="0">
+                <div class="card-header">
+                    <div class="card-number">1</div>
+                    <div class="card-title-section">
+                        <h2>Research Authors</h2>
+                        <p class="card-subtitle">Meet the team behind this groundbreaking research</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="authors-layout">
+                        <div class="author-box">
+                            <img src="https://i.pravatar.cc/150?img=60" class="author-avatar" alt="Author">
+                            <div class="author-name">Dr. Sarah Johnson</div>
+                            <div class="author-role">Lead Researcher</div>
+                        </div>
+                        <div class="author-box">
+                            <img src="https://i.pravatar.cc/150?img=61" class="author-avatar" alt="Author">
+                            <div class="author-name">Prof. Michael Chen</div>
+                            <div class="author-role">Principal Investigator</div>
+                        </div>
+                        <div class="author-box">
+                            <img src="https://i.pravatar.cc/150?img=62" class="author-avatar" alt="Author">
+                            <div class="author-name">Dr. Emily Rodriguez</div>
+                            <div class="author-role">Co-Author</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Details -->
+            <div class="stacked-card" data-index="1">
+                <div class="card-header">
+                    <div class="card-number">2</div>
+                    <div class="card-title-section">
+                        <h2>Publication Details</h2>
+                        <p class="card-subtitle">Official publication information and identifiers</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="details-table">
+                        <div class="detail-row">
+                            <div class="detail-label">Journal Name</div>
+                            <div class="detail-value">International Journal of Medical Research</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Volume & Issue</div>
+                            <div class="detail-value">Volume 1, Issue 1</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Pages</div>
+                            <div class="detail-value">20-23</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">DOI</div>
+                            <div class="detail-value">10.1234/ijmr.2025.001</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Published Date</div>
+                            <div class="detail-value">October 15, 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Keywords & Abstract -->
+            <div class="stacked-card" data-index="2">
+                <div class="card-header">
+                    <div class="card-number">3</div>
+                    <div class="card-title-section">
+                        <h2>Keywords & Abstract</h2>
+                        <p class="card-subtitle">Research focus areas and summary</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Keywords</h3>
+                    <div class="keywords-list">
+                        <span class="keyword">Machine Learning</span>
+                        <span class="keyword">Healthcare Analytics</span>
+                        <span class="keyword">Predictive Models</span>
+                        <span class="keyword">Deep Learning</span>
+                        <span class="keyword">Medical AI</span>
+                        <span class="keyword">Patient Outcomes</span>
+                    </div>
+                    
+                    <h3 style="font-size: 1.125rem; font-weight: 700; margin: 2rem 0 1rem;">Abstract</h3>
+                    <p>This research explores advanced machine learning techniques in healthcare systems for predictive analytics. We investigate various algorithms including deep neural networks and ensemble methods, achieving 94.7% accuracy in predicting patient readmission rates. Our comprehensive analysis across 50,000+ patient records highlights the transformative potential of AI-driven healthcare solutions.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Downloads -->
+            <div class="stacked-card" data-index="3">
+                <div class="card-header">
+                    <div class="card-number">4</div>
+                    <div class="card-title-section">
+                        <h2>Download & Share</h2>
+                        <p class="card-subtitle">Access the full research paper and materials</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="action-buttons">
+                        <button class="action-btn action-btn-primary">
+                            <span class="btn-icon">📄</span>
+                            <span>Full PDF</span>
+                        </button>
+                        <button class="action-btn action-btn-secondary">
+                            <span class="btn-icon">📋</span>
+                            <span>Citation</span>
+                        </button>
+                        <button class="action-btn action-btn-secondary" id="copyBtn">
+                            <span class="btn-icon">🔗</span>
+                            <span>Copy Link</span>
+                        </button>
+                    </div>
+                    
+                    <div class="pdf-viewer">
+                        <div class="pdf-controls">
+                            <div class="pdf-btns">
+                                <button class="pdf-btn">−</button>
+                                <button class="pdf-btn">+</button>
+                                <button class="pdf-btn">⛶</button>
+                            </div>
+                            <span style="font-size: 0.875rem; color: var(--gray-600);">Page 1 of 4</span>
+                        </div>
+                        <iframe class="pdf-frame" src="about:blank"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="fab-group">
+        <button class="fab" id="shareBtn" title="Share">⤴</button>
+        <button class="fab" id="scrollTop" title="Top">↑</button>
+    </div>
+
+    <script>
+        // Stacked Cards Scroll Animation
+        const cards = document.querySelectorAll('.stacked-card');
+        const container = document.querySelector('.cards-container');
+
+        function updateCards() {
+            const containerRect = container.getBoundingClientRect();
+            const scrollProgress = -containerRect.top / (container.offsetHeight - window.innerHeight);
+
+            cards.forEach((card, index) => {
+                const cardProgress = Math.max(0, Math.min(1, (scrollProgress - index * 0.25) * 4));
+                
+                const scale = 1 - (cardProgress * 0.05);
+                const translateY = index * 20 + (cardProgress * -20);
+                const opacity = 1 - (cardProgress * 0.3);
+                
+                card.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                card.style.opacity = opacity;
+                card.style.zIndex = cards.length - index;
+            });
+        }
+
+        window.addEventListener('scroll', updateCards);
+        updateCards();
+
+        // Theme
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const theme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Progress
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            progress.style.width = scrolled + '%';
+        });
+
+        // Stats
+        const animateNum = (el, target) => {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    if (target) {
+                        animateNum(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target]').forEach(stat => observer.observe(stat));
+
+        // Copy
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(window.location.href);
+            alert('Link copied!');
+        });
+
+        // Share
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Research Article',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        // Scroll Top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

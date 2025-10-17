@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Detail - Horizontal Scroll Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1e3a8a;
+            --blue: #3b82f6;
+            --teal: #14b8a6;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-600: #475569;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        /* Fixed Top Bar */
+        .fixed-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .bar-content {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .bar-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .bar-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .bar-btn:hover {
+            background: var(--navy);
+        }
+
+        .menu-toggle {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .menu-toggle:hover {
+            background: var(--navy);
+        }
+
+        /* Horizontal Scroll Container */
+        .horizontal-scroll {
+            display: flex;
+            height: 100vh;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-top: 70px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: var(--navy);
+            border-radius: 10px;
+        }
+
+        /* Horizontal Sections */
+        .h-section {
+            min-width: 100vw;
+            height: calc(100vh - 70px);
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .section-content {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero-text {
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+        }
+
+        .hero-stat-num {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9375rem;
+            opacity: 0.9;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 3rem;
+            opacity: 0.5;
+            animation: slideLeft 2s infinite;
+        }
+
+        @keyframes slideLeft {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: var(--dark);
+        }
+
+        .section-number {
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.1;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.125rem;
+            opacity: 0.8;
+        }
+
+        /* Authors Grid */
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .author-box {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .author-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--navy);
+        }
+
+        .author-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-role {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Details List */
+        .details-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border-left: 4px solid var(--navy);
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Keywords */
+        .keywords-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .keyword {
+            padding: 0.875rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .keyword:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        /* Abstract */
+        .abstract-text {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            opacity: 0.9;
+        }
+
+        /* Off-Canvas Side Panel */
+        .side-panel {
+            position: fixed;
+            top: 70px;
+            right: -400px;
+            width: 400px;
+            height: calc(100vh - 70px);
+            background: var(--white);
+            color: var(--dark);
+            box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+            transition: right 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .side-panel.open {
+            right: 0;
+        }
+
+        .panel-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .panel-subtitle {
+            font-size: 0.9375rem;
+            color: var(--gray-600);
+        }
+
+        .panel-content {
+            padding: 2rem;
+        }
+
+        .panel-section {
+            margin-bottom: 2rem;
+        }
+
+        .panel-section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            padding: 0.75rem 1rem;
+            background: var(--gray-50);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toc-item:hover {
+            background: var(--gray-100);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .authors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .side-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Top Bar -->
+    <div class="fixed-bar">
+        <div class="bar-content">
+            <div class="brand">Research Portal</div>
+            <div class="bar-actions">
+                <button class="bar-btn" onclick="history.back()">← Back</button>
+                <div class="menu-toggle" onclick="togglePanel()">☰</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Horizontal Scroll Container -->
+    <div class="horizontal-scroll" id="scroll">
+        <!-- Section 1: Hero -->
+        <section class="h-section hero-section">
+            <div class="section-content">
+                <div class="hero-text">
+                    <span class="hero-badge">Research Article</span>
+                    <h1 class="hero-title">Machine Learning in Healthcare Analytics</h1>
+                    <p class="hero-subtitle">Transforming patient care with AI-driven predictive models</p>
+                    
+                    <div class="hero-stats">
+                        <div>
+                            <span class="hero-stat-num" data-target="2847">0</span>
+                            <span class="hero-stat-label">Views</span>
+                        </div>
+                        <div>
+                            <span class="hero-stat-num" data-target="1456">0</span>
+                            <span class="hero-stat-label">Downloads</span>
+                        </div>
+                        <div>
+                            <span class="hero-stat-num" data-target="234">0</span>
+                            <span class="hero-stat-label">Citations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">→</div>
+        </section>
+
+        <!-- Section 2: Authors -->
+        <section class="h-section content-section">
+            <span class="section-number">01</span>
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon">👥</div>
+                    <h2 class="section-title">Research Authors</h2>
+                    <p class="section-desc">Leading experts in machine learning and healthcare</p>
+                </div>
+                <div class="authors-grid">
+                    <div class="author-box">
+                        <img src="https://i.pravatar.cc/150?img=65" class="author-img" alt="Author">
+                        <div class="author-name">Dr. Sarah Johnson</div>
+                        <div class="author-role">Lead Researcher</div>
+                    </div>
+                    <div class="author-box">
+                        <img src="https://i.pravatar.cc/150?img=66" class="author-img" alt="Author">
+                        <div class="author-name">Prof. Michael Chen</div>
+                        <div class="author-role">Principal Investigator</div>
+                    </div>
+                    <div class="author-box">
+                        <img src="https://i.pravatar.cc/150?img=67" class="author-img" alt="Author">
+                        <div class="author-name">Dr. Emily Rodriguez</div>
+                        <div class="author-role">Co-Author</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Details -->
+        <section class="h-section content-section">
+            <span class="section-number">02</span>
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon">📋</div>
+                    <h2 class="section-title">Publication Details</h2>
+                    <p class="section-desc">Official publication information</p>
+                </div>
+                <div class="details-list">
+                    <div class="detail-item">
+                        <div class="detail-label">Journal Name</div>
+                        <div class="detail-value">International Journal of Medical Research</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Volume & Issue</div>
+                        <div class="detail-value">Volume 1, Issue 1</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pages</div>
+                        <div class="detail-value">20-23</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">DOI</div>
+                        <div class="detail-value">10.1234/ijmr.2025.001</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Published</div>
+                        <div class="detail-value">October 15, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Keywords -->
+        <section class="h-section content-section">
+            <span class="section-number">03</span>
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon">🏷️</div>
+                    <h2 class="section-title">Keywords</h2>
+                    <p class="section-desc">Research focus areas</p>
+                </div>
+                <div class="keywords-grid">
+                    <span class="keyword">Machine Learning</span>
+                    <span class="keyword">Healthcare Analytics</span>
+                    <span class="keyword">Predictive Models</span>
+                    <span class="keyword">Deep Learning</span>
+                    <span class="keyword">Medical AI</span>
+                    <span class="keyword">Patient Outcomes</span>
+                    <span class="keyword">Data Science</span>
+                    <span class="keyword">Clinical Research</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Abstract -->
+        <section class="h-section content-section">
+            <span class="section-number">04</span>
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">Abstract</h2>
+                    <p class="section-desc">Research summary</p>
+                </div>
+                <p class="abstract-text">
+                    This research explores advanced machine learning techniques in healthcare systems for predictive analytics. We investigate various algorithms including deep neural networks and ensemble methods, achieving 94.7% accuracy in predicting patient readmission rates. Our comprehensive analysis across 50,000+ patient records highlights the transformative potential of AI-driven healthcare solutions in modern medical practice.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Off-Canvas Side Panel -->
+    <div class="side-panel" id="sidePanel">
+        <div class="panel-header">
+            <h3 class="panel-title">Quick Access</h3>
+            <p class="panel-subtitle">Navigate and download resources</p>
+        </div>
+        <div class="panel-content">
+            <div class="panel-section">
+                <h4 class="panel-section-title">Actions</h4>
+                <button class="action-btn">📄 Download PDF</button>
+                <button class="action-btn">📋 Get Citation</button>
+                <button class="action-btn" id="copyBtn">🔗 Copy Link</button>
+                <button class="action-btn" id="shareBtn">⤴ Share Article</button>
+            </div>
+            
+            <div class="panel-section">
+                <h4 class="panel-section-title">Jump to Section</h4>
+                <ul class="toc-list">
+                    <li class="toc-item" onclick="scrollToSection(0)">Hero</li>
+                    <li class="toc-item" onclick="scrollToSection(1)">Authors</li>
+                    <li class="toc-item" onclick="scrollToSection(2)">Details</li>
+                    <li class="toc-item" onclick="scrollToSection(3)">Keywords</li>
+                    <li class="toc-item" onclick="scrollToSection(4)">Abstract</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="togglePanel()"></div>
+
+    <script>
+        // Toggle Side Panel
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('overlay');
+            panel.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        // Scroll to Section
+        function scrollToSection(index) {
+            const sections = document.querySelectorAll('.h-section');
+            sections[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            togglePanel();
+        }
+
+        // Animate Stats
+        const animateNum = (el, target) => {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 20);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    if (target) {
+                        animateNum(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target]').forEach(stat => observer.observe(stat));
+
+        // Copy Link
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(window.location.href);
+            alert('Link copied!');
+        });
+
+        // Share
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Research Article',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Link copied!');
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            const container = document.getElementById('scroll');
+            if (e.key === 'ArrowRight') {
+                container.scrollBy({ left: window.innerWidth, behavior: 'smooth' });
+            } else if (e.key === 'ArrowLeft') {
+                container.scrollBy({ left: -window.innerWidth, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
